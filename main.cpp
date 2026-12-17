@@ -1,20 +1,21 @@
+#include "DEADSP.hpp"
 #include "SoundChain.hpp"
 #include "TBLSoundChain.hpp"
 #include "SoundChainWaveFile.hpp"
 #include "DAESoundChain.hpp"
 #include "CoreAudioSCP.hpp"
 
-#define SAMPLERATE 48000
-#define CHANNELCOUNT 2
+#define SAMPLERATE 44100
+#define CHANNELCOUNT 1
 
 int main (int argc, char** argv) {
 
-	TBL::FMOscSoundChain testOsc;
-	testOsc.SetFrequency(220.0f);
+	// TBL::FMOscSoundChain testOsc;
+	// testOsc.SetFrequency(220.0f);
 
 	WavReaderSoundChain wavin;
 	wavin.OpenFile("input.wav");
-	wavin.SetPrevious(&testOsc);
+	// wavin.SetPrevious(&testOsc);
 
 	TrimSoundChain trim;
 	auto trimParams = trim.GetParameters();
@@ -22,7 +23,7 @@ int main (int argc, char** argv) {
 	trim.SetParameters(trimParams);
 	trim.SetPrevious(&wavin);
 
-	DEA::DSPSoundChain<DEA::DSP_Biquad> deaEffect1;
+	DEA::DSPSoundChain<DEA::DSP_DynamicProcessor> deaEffect1;
 	auto deaEffect1Parameters = deaEffect1.GetParameters();
 	deaEffect1.SetParameters(deaEffect1Parameters);
 	deaEffect1.SetPrevious(&trim);
@@ -59,20 +60,21 @@ int main (int argc, char** argv) {
 	while (platform.GetTime() <= 6.0) {
 		float delta = platform.GetTime() / 6.0;
 
-		deaEffect1Parameters.frequency = delta*delta*delta * 9850.0f + 150;
-		deaEffect1.SetParameters(deaEffect1Parameters);
+		// deaEffect1Parameters.frequency = delta*delta*delta * 9850.0f + 150;
+		// deaEffect1Parameters.ratio = delta * 12.0f;
+		// deaEffect1.SetParameters(deaEffect1Parameters);
 
-		testOsc.SetFrequency(1000.0f - (1000.0f * delta + 10.0f));
-		testOsc.SetRatio(5, (1.0f * delta) + 1.0f);
-		testOsc.SetMod(0, 1, 0.25f * delta);
-		testOsc.SetMod(1, 2, 0.25f * delta);
-		testOsc.SetMod(2, 3, 0.25f * delta);
-		testOsc.SetMod(3, 4, 0.25f * delta);
-		testOsc.SetMod(4, 5, 0.25f * delta);
-		testOsc.SetMod(5, 5, 0.25f * delta);
+		// testOsc.SetFrequency(1000.0f - (1000.0f * delta + 10.0f));
+		// testOsc.SetRatio(5, (1.0f * delta) + 1.0f);
+		// testOsc.SetMod(0, 1, 0.25f * delta);
+		// testOsc.SetMod(1, 2, 0.25f * delta);
+		// testOsc.SetMod(2, 3, 0.25f * delta);
+		// testOsc.SetMod(3, 4, 0.25f * delta);
+		// testOsc.SetMod(4, 5, 0.25f * delta);
+		// testOsc.SetMod(5, 5, 0.25f * delta);
 
-		trimParams.amplitude = (1 - delta) * 0.5f;
-		trim.SetParameters(trimParams);
+		// trimParams.amplitude = (1 - delta) * 0.5f;
+		// trim.SetParameters(trimParams);
 
 		// char input;
 		// std::cin >> input;

@@ -28,7 +28,7 @@ cm:
 mr:
 	make
 	make run
-.PHONY: cmr
+.PHONY: mr
 
 cmr:
 	make clean
